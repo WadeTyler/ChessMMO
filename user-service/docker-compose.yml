@@ -1,0 +1,11 @@
+
+services:
+  user-db:
+    image: mongo:7-jammy
+    container_name: user-db
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DB_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${DB_PASSWORD}

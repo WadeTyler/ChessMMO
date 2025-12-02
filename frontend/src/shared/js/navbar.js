@@ -24,10 +24,10 @@ function createNavbar() {
     nav.innerHTML = `
     <ul>
       <li>
-        <a href="./index.html">Chess MMO</a>
+        <a href="/">Chess MMO</a>
       </li>
       <li>
-        <a href="./arena.html">Battle Arena</a>
+        <a href="/arena">Battle Arena</a>
       </li>
       <li>
         ${!isAuthenticated()

@@ -1,5 +1,6 @@
 
 import Keycloak from "keycloak-js";
+import {userService} from "./userService.js";
 
 const keycloak = new Keycloak({
     url: import.meta.env.VITE_AUTH_URL,
@@ -7,6 +8,7 @@ const keycloak = new Keycloak({
     clientId: import.meta.env.VITE_AUTH_CLIENT_ID,
 });
 
+let _authUser = null;
 let _isAuthenticated = false;
 
 try {
@@ -16,6 +18,8 @@ try {
     if (authenticated) {
         console.log("User is authenticated");
         _isAuthenticated = true;
+        _authUser = await userService.getAuthenticatedUser(getToken());
+        console.log("Authenticated user:", _authUser);
     } else {
         console.log("User is not authenticated");
         _isAuthenticated = false;
@@ -36,6 +40,10 @@ try {
 
 } catch (error) {
     console.error("Error during Keycloak initialization:", error);
+}
+
+export function getAuthUser() {
+    return _authUser;
 }
 
 export function isAuthenticated() {

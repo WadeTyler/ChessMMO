@@ -1,4 +1,4 @@
-import {getToken, isAuthenticated, login} from "../shared/js/auth.js";
+import {isAuthenticated, login, getAuthUser} from "../shared/js/auth.js";
 import "../shared/js/navbar.js";
 
 const elements = {
@@ -27,8 +27,20 @@ function findMatch() {
         login();
         return;
     }
+
+    const authUser = getAuthUser();
+
+    if (!authUser.guild || authUser.guild.trim() === "") {
+        window.location.href = "/guilds";
+        return;
+    }
+
     elements.findMatchBtnContainer.style.display = "none";
     elements.findingMatch.style.display = "block";
+
+
+    elements.playersUsername.textContent = authUser.username;
+    elements.playersGuild.textContent = authUser.guild;
 }
 
 // Find Match functionality
