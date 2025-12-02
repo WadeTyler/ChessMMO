@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <link rel="stylesheet" href="./src/arena/style.css">
+
+  <title>Arena | Chess MMO</title>
+</head>
+<body>
+<main>
+  <div class="title-container">
+    <h1>Arena</h1>
+    <p>
+      Battle against other players in real-time chess matches. Climb the ranks, earn rewards, and prove your skills in
+      the ultimate chess showdown! Win glory for your guild!
+    </p>
+  </div>
+
+  <div id="territory-claim">
+    <h2>Territory Claim</h2>
+    <p>Your Guild: Yellow</p>
+    <div id="territory-claim-bar">
+      <span id="yellow"></span>
+      <span id="red"></span>
+      <span id="blue"></span>
+    </div>
+  </div>
+
+
+
+  <div id="arena-container">
+
+    <div id="arena">
+
+      <div id="game-info">
+        <div id="player-info">
+          <h3>Player: <span id="players-username"></span></h3>
+          <p>Guild: <span id="players-guild"></span></p>
+        </div>
+
+        <div id="opponent-info">
+          <h3>Opponent: <span id="opponents-username"></span></h3>
+          <p>Guild: <span id="opponents-guild"></span></p>
+        </div>
+      </div>
+
+      <div id="board">
+
+        <!-- Row Labels -->
+        <div class="cell"></div>
+        <div class="cell">A</div>
+        <div class="cell">B</div>
+        <div class="cell">C</div>
+        <div class="cell">D</div>
+        <div class="cell">E</div>
+        <div class="cell">F</div>
+        <div class="cell">G</div>
+        <div class="cell">H</div>
+
+        <!-- Row 8 -->
+        <div class="cell">8</div>
+        <div class="cell playable" id="a8"></div>
+        <div class="cell playable" id="b8"></div>
+        <div class="cell playable" id="c8"></div>
+        <div class="cell playable" id="d8"></div>
+        <div class="cell playable" id="e8"></div>
+        <div class="cell playable" id="f8"></div>
+        <div class="cell playable" id="g8"></div>
+        <div class="cell playable" id="h8"></div>
+
+        <!-- Row 7 -->
+        <div class="cell">7</div>
+        <div class="cell playable" id="a7"></div>
+        <div class="cell playable" id="b7"></div>
+        <div class="cell playable" id="c7"></div>
+        <div class="cell playable" id="d7"></div>
+        <div class="cell playable" id="e7"></div>
+        <div class="cell playable" id="f7"></div>
+        <div class="cell playable" id="g7"></div>
+        <div class="cell playable" id="h7"></div>
+
+        <!-- Row 6 -->
+        <div class="cell">6</div>
+        <div class="cell playable" id="a6"></div>
+        <div class="cell playable" id="b6"></div>
+        <div class="cell playable" id="c6"></div>
+        <div class="cell playable" id="d6"></div>
+        <div class="cell playable" id="e6"></div>
+        <div class="cell playable" id="f6"></div>
+        <div class="cell playable" id="g6"></div>
+        <div class="cell playable" id="h6"></div>
+
+        <!-- Row 5 -->
+        <div class="cell">5</div>
+        <div class="cell playable" id="a5"></div>
+        <div class="cell playable" id="b5"></div>
+        <div class="cell playable" id="c5"></div>
+        <div class="cell playable" id="d5"></div>
+        <div class="cell playable" id="e5"></div>
+        <div class="cell playable" id="f5"></div>
+        <div class="cell playable" id="g5"></div>
+        <div class="cell playable" id="h5"></div>
+
+        <!-- Row 4 -->
+        <div class="cell">4</div>
+        <div class="cell playable" id="a4"></div>
+        <div class="cell playable" id="b4"></div>
+        <div class="cell playable" id="c4"></div>
+        <div class="cell playable" id="d4"></div>
+        <div class="cell playable" id="e4"></div>
+        <div class="cell playable" id="f4"></div>
+        <div class="cell playable" id="g4"></div>
+        <div class="cell playable" id="h4"></div>
+
+        <!-- Row 3 -->
+        <div class="cell">3</div>
+        <div class="cell playable" id="a3"></div>
+        <div class="cell playable" id="b3"></div>
+        <div class="cell playable" id="c3"></div>
+        <div class="cell playable" id="d3"></div>
+        <div class="cell playable" id="e3"></div>
+        <div class="cell playable" id="f3"></div>
+        <div class="cell playable" id="g3"></div>
+        <div class="cell playable" id="h3"></div>
+
+        <!-- Row 2 -->
+        <div class="cell">2</div>
+        <div class="cell playable" id="a2"></div>
+        <div class="cell playable" id="b2"></div>
+        <div class="cell playable" id="c2"></div>
+        <div class="cell playable" id="d2"></div>
+        <div class="cell playable" id="e2"></div>
+        <div class="cell playable" id="f2"></div>
+        <div class="cell playable" id="g2"></div>
+        <div class="cell playable" id="h2"></div>
+
+        <!-- Row 1 -->
+        <div class="cell">1</div>
+        <div class="cell playable" id="a1"></div>
+        <div class="cell playable" id="b1"></div>
+        <div class="cell playable" id="c1"></div>
+        <div class="cell playable" id="d1"></div>
+        <div class="cell playable" id="e1"></div>
+        <div class="cell playable" id="f1"></div>
+        <div class="cell playable" id="g1"></div>
+        <div class="cell playable" id="h1"></div>
+
+        <!-- Row Labels -->
+        <div class="cell"></div>
+        <div class="cell">A</div>
+        <div class="cell">B</div>
+        <div class="cell">C</div>
+        <div class="cell">D</div>
+        <div class="cell">E</div>
+        <div class="cell">F</div>
+        <div class="cell">G</div>
+        <div class="cell">H</div>
+      </div>
+
+    </div>
+
+    <div id="find-match-modal">
+
+      <div id="find-match-btn-container">
+        <h2>Find a Match and Win Glory for your Guild</h2>
+        <button id="find-match-btn">Find Match</button>
+      </div>
+
+      <div id="finding-match">
+        <h2>Finding Match...</h2>
+        <p>Please wait while we find an opponent for you.</p>
+        <div class="loader"></div>
+      </div>
+    </div>
+
+  </div>
+
+
+</main>
+
+<script type="module" src="./src/arena/main.js"></script>
+</body>
+</html>
