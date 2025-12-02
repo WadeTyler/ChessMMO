@@ -18,8 +18,7 @@ try {
     if (authenticated) {
         console.log("User is authenticated");
         _isAuthenticated = true;
-        _authUser = await userService.getAuthenticatedUser(getToken());
-        console.log("Authenticated user:", _authUser);
+        refreshAuthUser();
     } else {
         console.log("User is not authenticated");
         _isAuthenticated = false;
@@ -44,6 +43,18 @@ try {
 
 export function getAuthUser() {
     return _authUser;
+}
+
+export async function refreshAuthUser() {
+    if (_isAuthenticated) {
+        const user = await userService.getAuthenticatedUser(getToken());
+        _authUser = user;
+        console.log("Authenticated user:", _authUser);
+        return user;
+    } else {
+        _authUser = null;
+        return null;
+    }
 }
 
 export function isAuthenticated() {

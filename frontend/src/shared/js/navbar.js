@@ -30,6 +30,9 @@ function createNavbar() {
         <a href="/arena">Battle Arena</a>
       </li>
       <li>
+        <a href="/guilds">Guilds</a>
+      </li>
+      <li>
         ${!isAuthenticated()
         ? '<button id="login-btn">Login</button>'
         : '<button id="logout-btn">Logout</button>'
