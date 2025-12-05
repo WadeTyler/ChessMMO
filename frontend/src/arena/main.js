@@ -1,4 +1,4 @@
-import {isAuthenticated, login, getAuthUser} from "../shared/js/auth.js";
+import {getAuthUser, isAuthenticated, login} from "../shared/js/auth.js";
 import "../shared/js/navbar.js";
 import {arenaSocket} from "./arena-handler.js";
 
@@ -60,4 +60,16 @@ elements.cancelFindMatchBtn.addEventListener("click", async () => {
 
     elements.opponentsUsername.textContent = "";
     elements.opponentsGuild.textContent = "";
-})
+});
+
+arenaSocket.onGameFound(gameData => {
+    elements.findMatchModal.style.display = "none";
+    elements.arenaContainer.style.display = "block";
+
+    const opponentUser =
+        gameData.playerOne.user.id === getAuthUser().id
+            ? gameData.playerTwo.user
+            : gameData.playerOne.user;
+    elements.opponentsUsername.textContent = opponentUser.username;
+    elements.opponentsGuild.textContent = opponentUser.guild;
+});

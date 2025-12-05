@@ -1,10 +1,11 @@
-import { Client } from "@stomp/stompjs";
-import { getToken } from "../shared/js/auth.js";
+import {Client} from "@stomp/stompjs";
+import {getToken} from "../shared/js/auth.js";
 
 class ArenaSocket {
 
     _client;
     _isFindingMatch = false;
+    _gameFoundHandlers = new Set();
 
     constructor() {
         this._client = new Client({
@@ -29,6 +30,13 @@ class ArenaSocket {
             this._client.subscribe("/user/topic/arena/queue-left", (message) => {
                 console.log("Queue left:", message.body);
                 this._isFindingMatch = false;
+            });
+
+            this._client.subscribe("/user/topic/arena/game-found", (message) => {
+                const payload = JSON.parse(message.body);
+                console.log("Game found:", payload);
+                this._isFindingMatch = false;
+                this._gameFoundHandlers.forEach(handler => handler(payload));
             });
         };
 
@@ -87,6 +95,10 @@ class ArenaSocket {
         this._client.publish({
             destination: "/app/arena/leave-queue"
         });
+    }
+
+    onGameFound(callback) {
+        this._gameFoundHandlers.add(callback);
     }
 }
 

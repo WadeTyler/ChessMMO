@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -30,6 +31,16 @@ public class UserController {
 	public User updateAuthenticatedUserFaction(@AuthenticationPrincipal Jwt jwt,
 											   @RequestParam("guild") User.Guild guild) {
 		return userService.updateUserFaction(jwt.getSubject(), guild);
+	}
+
+	@GetMapping("/{id}")
+	@ResponseStatus(HttpStatus.OK)
+	public User getUserById(@PathVariable("id") String id) {
+		var user = userService.getUserById(id);
+		user.setEmail(null);
+		user.setFirstName(null);
+		user.setLastName(null);
+		return user;
 	}
 
 }
