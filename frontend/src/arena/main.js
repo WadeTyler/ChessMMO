@@ -1,11 +1,13 @@
 import {isAuthenticated, login, getAuthUser} from "../shared/js/auth.js";
 import "../shared/js/navbar.js";
+import {arenaSocket} from "./arena-handler.js";
 
 const elements = {
     findMatchModal: document.getElementById("find-match-modal"),
     findMatchBtnContainer: document.getElementById("find-match-btn-container"),
     findMatchBtn: document.getElementById("find-match-btn"),
     findingMatch: document.getElementById("finding-match"),
+    cancelFindMatchBtn: document.getElementById("cancel-find-match-btn"),
     arenaContainer: document.getElementById("arena-container"),
     arena: document.getElementById("arena"),
     gameInfo: document.getElementById("game-info"),
@@ -22,7 +24,7 @@ for (const el of Object.values(elements)) {
     }
 }
 
-function findMatch() {
+async function findMatch() {
     if (!isAuthenticated()) {
         login();
         return;
@@ -35,9 +37,10 @@ function findMatch() {
         return;
     }
 
+    await arenaSocket.findMatch();
+
     elements.findMatchBtnContainer.style.display = "none";
     elements.findingMatch.style.display = "block";
-
 
     elements.playersUsername.textContent = authUser.username;
     elements.playersGuild.textContent = authUser.guild;
@@ -45,3 +48,16 @@ function findMatch() {
 
 // Find Match functionality
 elements.findMatchBtn.addEventListener("click", findMatch);
+
+elements.cancelFindMatchBtn.addEventListener("click", async () => {
+    await arenaSocket.leaveFindMatchQueue();
+
+    elements.findMatchBtnContainer.style.display = "block";
+    elements.findingMatch.style.display = "none";
+
+    elements.playersUsername.textContent = "";
+    elements.playersGuild.textContent = "";
+
+    elements.opponentsUsername.textContent = "";
+    elements.opponentsGuild.textContent = "";
+})

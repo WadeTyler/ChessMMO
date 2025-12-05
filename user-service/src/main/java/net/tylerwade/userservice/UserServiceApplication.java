@@ -10,10 +10,10 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @SpringBootApplication
 @EnableConfigurationProperties(KeycloakProperties.class)
 @EnableMongoRepositories(basePackageClasses = UserRepository.class)
-public class Application {
+public class UserServiceApplication {
 
 	static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
+		SpringApplication.run(UserServiceApplication.class, args);
 	}
 
 }
