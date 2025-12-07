@@ -45,8 +45,8 @@ public class GameService {
 
 	@Transactional
 	public void loadGameAndPlayers(Game game) {
-		messagingTemplate.convertAndSendToUser(game.getPlayerOne().getUser().getId(), "/topic/arena/game-found", game);
-		messagingTemplate.convertAndSendToUser(game.getPlayerTwo().getUser().getId(), "/topic/arena/game-found", game);
+		messagingTemplate.convertAndSendToUser(game.getPlayerOne().getUser().getId(), "/topic/game/found", game);
+		messagingTemplate.convertAndSendToUser(game.getPlayerTwo().getUser().getId(), "/topic/game/found", game);
 	}
 
 }

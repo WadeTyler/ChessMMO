@@ -23,16 +23,16 @@ class ArenaSocket {
         this._client.onConnect = (frame) => {
             console.log("STOMP connected", frame);
 
-            this._client.subscribe("/user/topic/arena/queue-joined", (message) => {
+            this._client.subscribe("/user/topic/game/queue/join", (message) => {
                 console.log("Queue joined:", message.body);
             });
 
-            this._client.subscribe("/user/topic/arena/queue-left", (message) => {
+            this._client.subscribe("/user/topic/game/queue/leave", (message) => {
                 console.log("Queue left:", message.body);
                 this._isFindingMatch = false;
             });
 
-            this._client.subscribe("/user/topic/arena/game-found", (message) => {
+            this._client.subscribe("/user/topic/game/found", (message) => {
                 const payload = JSON.parse(message.body);
                 console.log("Game found:", payload);
                 this._isFindingMatch = false;
@@ -85,7 +85,7 @@ class ArenaSocket {
         this._isFindingMatch = true;
 
         this._client.publish({
-            destination: "/app/arena/join-queue"
+            destination: "/app/game/queue/join"
         });
     }
 
@@ -93,7 +93,7 @@ class ArenaSocket {
         await this.connect();
 
         this._client.publish({
-            destination: "/app/arena/leave-queue"
+            destination: "/app/game/queue/leave"
         });
     }
 
