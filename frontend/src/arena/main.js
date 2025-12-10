@@ -24,10 +24,12 @@ for (const el of Object.values(elements)) {
     }
 }
 
-
 /**
- * Find a match for the authenticated user.
- * @returns {Promise<void>}
+ * Initiates the process of finding a match for an authenticated user.
+ * Handles authentication, user validation, and updates UI elements accordingly.
+ *
+ * @return {Promise<void>} A promise that resolves when the match-finding process is initiated,
+ * or when the user is redirected due to authentication or validation issues.
  */
 async function findMatch() {
     if (!isAuthenticated()) {
@@ -36,19 +38,24 @@ async function findMatch() {
     }
 
     const authUser = getAuthUser();
-
-    if (!authUser.guild || authUser.guild.trim() === "") {
+    if (!hasValidGuild(authUser)) {
         window.location.href = "/guilds";
         return;
     }
 
     await arenaSocket.findMatch();
+    showMatchFindingState(authUser);
+}
 
+function hasValidGuild(user) {
+    return user.guild && user.guild.trim() !== "";
+}
+
+function showMatchFindingState(user) {
     elements.findMatchBtnContainer.style.display = "none";
     elements.findingMatch.style.display = "block";
-
-    elements.playersUsername.textContent = authUser.username;
-    elements.playersGuild.textContent = authUser.guild;
+    elements.playersUsername.textContent = user.username;
+    elements.playersGuild.textContent = user.guild;
 }
 
 // Find Match functionality
