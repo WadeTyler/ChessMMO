@@ -24,9 +24,14 @@ for (const el of Object.values(elements)) {
     }
 }
 
+
+/**
+ * Find a match for the authenticated user.
+ * @returns {Promise<void>}
+ */
 async function findMatch() {
     if (!isAuthenticated()) {
-        login();
+        await login();
         return;
     }
 
